@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Gayo — First Note | Specialty Coffee from Aceh</title>
+<meta name="description" content="Kopi Gayo First Note: arabika single origin dari dataran tinggi Gayo, Aceh. Cita rasa bersih, manis, dan elegan dalam setiap seduhan pertama.">
+<style>
+  :root{
+    --bg:#faf6ef; --surface:#ffffff; --ink:#2b1d12; --muted:#6f5d4e;
+    --accent:#8a4b1f; --accent-dark:#6e3a15; --gold:#c98a2e; --line:#e8ddd0;
+    --green:#3f6b4f; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--accent)}
+  header{position:sticky;top:0;z-index:10;background:rgba(250,246,239,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .nav{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:700;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.92rem}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--accent)}
+  main{max-width:1080px;margin:0 auto;padding:0 20px 48px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:36px 0 8px}
+  .badge{display:inline-block;background:#f3e6d3;color:var(--accent-dark);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:system-ui,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;margin:16px 0 12px}
+  h1 em{color:var(--accent);font-style:italic}
+  .lede{font-size:1.12rem;color:#4a3a2c;margin:0 0 18px}
+  .price-row{display:flex;align-items:baseline;gap:12px;margin:6px 0 20px}
+  .price{font-size:1.7rem;font-weight:700}
+  .price-note{color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem}
+  .btn{appearance:none;border:0;border-radius:999px;padding:13px 24px;font-family:system-ui,sans-serif;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+  .btn-ghost:hover{background:#f3e6d3}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-img{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(43,29,18,.22);line-height:0}
+  .hero-img img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+  .caption{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:system-ui,sans-serif}
+  .stat span{font-size:1.02rem}
+  section{margin-top:40px}
+  h2{font-size:1.7rem;margin:0 0 10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .note-card h3{margin:0 0 6px;font-size:1.1rem}
+  .note-card p{margin:0;color:var(--muted)}
+  .selector-label{font-family:system-ui,sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+  .pills{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{appearance:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-family:system-ui,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill:hover{border-color:var(--accent)}
+  .dynamic{margin-top:14px;background:#fdf8ef;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .dynamic p{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.95rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  label{font-family:system-ui,sans-serif;font-size:.88rem;font-weight:600;display:block;margin-bottom:6px}
+  input,select{width:100%;padding:12px;border:1px solid #cfc0ae;border-radius:10px;font-size:1rem;font-family:system-ui,sans-serif;background:#fff;color:var(--ink)}
+  input[readonly]{background:#f7f1e8}
+  .full{grid-column:1 / -1}
+  .qty-wrap{display:flex;align-items:center;gap:10px}
+  .qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid #cfc0ae;background:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+  .qty-btn:hover{border-color:var(--accent)}
+  #quantity{width:76px;text-align:center}
+  .total-box{background:#2b1d12;color:#fff;border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .total-box .t-label{font-family:system-ui,sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:#e8ddd0}
+  .total-box .t-value{font-size:1.5rem;font-weight:700}
+  .confirmation{margin-top:16px;border:2px solid var(--green);background:#eef5ef;border-radius:12px;padding:18px}
+  .confirmation h3{margin:0 0 6px;color:var(--green)}
+  .confirmation p{margin:4px 0}
+  .hidden{display:none !important}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-family:system-ui,sans-serif;font-size:.88rem}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:24px}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Navigasi utama">
+    <a class="brand" href="#top">Kopi Gayo <span>— First Note</span></a>
+    <div class="nav-links">
+      <a href="#details">Detail</a>
+      <a href="#rasa">Catatan Rasa</a>
+      <a href="#order">Pesan</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <span class="badge">Single Origin &bull; Aceh, Indonesia</span>
+      <h1>Kopi Gayo, <em>catatan pertama</em> yang sulit dilupakan.</h1>
+      <p class="lede">Arabika dari dataran tinggi Gayo — bersih, manis, dan elegan. Sekali seduh, aroma melati dan jeruknya langsung terasa, lalu berujung pada rasa cokelat yang lembut dan akhir yang panjang.</p>
+      <div class="price-row">
+        <span class="price" id="heroPrice">Rp85.000</span>
+        <span class="price-note">per kemasan 250 g &bull; sangrai medium</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="orderBtn" type="button">Pesan Sekarang</button>
+        <button class="btn btn-ghost" id="detailsBtn" type="button">Lihat Detail</button>
+      </div>
+      <p style="font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)">Biji utuh, disangrai dalam batch kecil. Dikirim segar, maksimal 7 hari setelah sangrai.</p>
+    </div>
+    <figure class="hero-img" style="margin:0">
+      <img id="heroImage" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Biji kopi sangrai dan secangkir kopi Gayo yang baru diseduh" width="1600" height="1067" fetchpriority="high">
+      <figcaption class="caption">Foto: biji kopi sangrai. Sumber foto: Unsplash.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stats" aria-label="Detail asal kopi">
+    <div class="stat"><b>Asal</b><span>Dataran Tinggi Gayo, Aceh</span></div>
+    <div class="stat"><b>Ketinggian</b><span>1.200–1.600 mdpl</span></div>
+    <div class="stat"><b>Varietas</b><span>Arabika Gayo 1 &amp; Ateng</span></div>
+    <div class="stat"><b>Proses</b><span>Giling basah (wet-hulled)</span></div>
+  </div>
+
+  <section id="details" class="card" aria-labelledby="details-heading">
+    <h2 id="details-heading">Dari kebun di atas awan, ke cangkir Anda</h2>
+    <p>Ditanam oleh petani kecil di sekitar Danau Laut Tawar, kopi Gayo tumbuh di tanah vulkanik yang subur, di bawah naungan pohon lamtoro dan alpukat. Proses giling basah khas Sumatra memberi karakter yang penuh dan berbumbu, sementara ketinggian dan iklim sejuk Gayo menjaga keasamannya tetap hidup dan bersih.</p>
+    <p>Setiap kemasan <strong>First Note</strong> berisi 250 gram biji arabika pilihan, dipetik merah, dijemur perlahan, dan disangrai dalam batch kecil agar catatan rasa pertamanya — harum, manis, dan seimbang — sampai ke Anda persis seperti saat kami mencicipinya di meja cupping.</p>
+    <table aria-label="Spesifikasi produk">
+      <thead><tr><th>Spesifikasi</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Produk</td><td>Kopi Gayo — First Note, arabika single origin</td></tr>
+        <tr><td>Berat bersih</td><td>250 g per kemasan</td></tr>
+        <tr><td>Harga</td><td id="specPrice">Rp85.000 (medium roast)</td></tr>
+        <tr><td>Tanggal sangrai</td><td>Tercetak di kemasan; kirim maks. 7 hari setelah sangrai</td></tr>
+        <tr><td>Penyimpanan</td><td>Wadah kedap udara, sejuk dan kering, jauh dari sinar matahari</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="rasa" aria-labelledby="rasa-heading">
+    <h2 id="rasa-heading">Catatan rasa</h2>
+    <div class="grid-3">
+      <div class="card note-card"><h3>&#127803; Melati &amp; Jeruk</h3><p>Aroma bunga yang lembut dengan keasaman jeruk yang cerah pada tegukan pertama.</p></div>
+      <div class="card note-card"><h3>&#127851; Gula Aren &amp; Cokelat</h3><p>Manis alami yang hangat dan dalam, seperti gula aren yang meleleh di atas cokelat.</p></div>
+      <div class="card note-card"><h3>&#127793; Rempah &amp; Akhir Panjang</h3><p>Sentuhan rempah yang halus dan akhir rasa yang bersih, panjang, dan menenangkan.</p></div>
+    </div>
+
+    <p class="selector-label">Pilih tingkat sangrai</p>
+    <div class="pills" role="group" aria-label="Tingkat sangrai">
+      <button type="button" class="pill" data-roast="light" data-price="89000" aria-pressed="false">Light Roast</button>
+      <button type="button" class="pill" data-roast="medium" data-price="85000" aria-pressed="true">Medium Roast</button>
+      <button type="button" class="pill" data-roast="dark" data-price="82000" aria-pressed="false">Dark Roast</button>
+    </div>
+    <p class="selector-label">Pilih gilingan</p>
+    <div class="pills" role="group" aria-label="Tingkat gilingan">
+      <button type="button" class="pill" data-grind="whole" aria-pressed="true">Biji Utuh</button>
+      <button type="button" class="pill" data-grind="coarse" aria-pressed="false">Kasar — French Press</button>
+      <button type="button" class="pill" data-grind="medium-grind" aria-pressed="false">Sedang — V60 / Drip</button>
+      <button type="button" class="pill" data-grind="fine" aria-pressed="false">Halus — Espresso</button>
+    </div>
+    <div class="dynamic" aria-live="polite">
+      <p><strong id="roastDesc">Medium Roast — Rp85.000:</strong> <span id="roastText">Seimbang dan manis: cokelat, gula aren, dan keasaman jeruk yang lembut. Pilihan paling aman untuk setiap cara seduh.</span></p>
+      <p><strong>Panduan seduh:</strong> <span id="brewText">Biji utuh — giling sesaat sebelum diseduh, 15 g kopi untuk 250 ml air bersuhu 92&deg;C.</span></p>
+    </div>
+  </section>
+
+  <section id="order" class="card" aria-labelledby="order-heading">
+    <h2 id="order-heading">Pesan Kopi Gayo — First Note</h2>
+    <p>Klik tombol di bawah untuk membuka formulir pemesanan di halaman ini. Nama produk sudah terisi, dan total harga dihitung otomatis.</p>
+    <button class="btn btn-primary" id="openFormBtn" type="button">Buka Formulir Pemesanan</button>
+
+    <form id="orderForm" class="hidden" novalidate>
+      <div class="full">
+        <label for="productName">Nama produk</label>
+        <input id="productName" name="productName" type="text" value="Kopi Gayo — First Note (250 g)" readonly>
+      </div>
+      <div>
+        <label for="buyerName">Nama Anda</label>
+        <input id="buyerName" name="buyerName" type="text" placeholder="Nama lengkap" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="roastSelect">Tingkat sangrai</label>
+        <select id="roastSelect" name="roastSelect">
+          <option value="light">Light Roast — Rp89.000</option>
+          <option value="medium" selected>Medium Roast — Rp85.000</option>
+          <option value="dark">Dark Roast — Rp82.000</option>
+        </select>
+      </div>
+      <div>
+        <label for="grindSelect">Gilingan</label>
+        <select id="grindSelect" name="grindSelect">
+          <option value="whole" selected>Biji Utuh</option>
+          <option value="coarse">Kasar — French Press</option>
+          <option value="medium-grind">Sedang — V60 / Drip</option>
+          <option value="fine">Halus — Espresso</option>
+        </select>
+      </div>
+      <div>
+        <label for="quantity">Jumlah (kemasan 250 g)</label>
+        <div class="qty-wrap">
+          <button type="button" class="qty-btn" id="qtyMinus" aria-label="Kurangi jumlah">&minus;</button>
+          <input id="quantity" name="quantity" type="number" value="1" min="1" max="10" step="1" inputmode="numeric">
+          <button type="button" class="qty-btn" id="qtyPlus" aria-label="Tambah jumlah">+</button>
+        </div>
+      </div>
+      <div class="full total-box">
+        <span class="t-label">Total yang harus dibayar</span>
+        <span class="t-value" id="totalPrice" aria-live="polite">Rp85.000</span>
+      </div>
+      <p class="full" style="font-family:system-ui,sans-serif;font-size:.88rem;color:var(--muted);margin:0">Pesanan ini hanya contoh presentasi produk. Tidak ada pembayaran yang diproses dari halaman ini.</p>
+      <div class="full">
+        <button class="btn btn-primary" id="submitOrder" type="submit">Kirim Pesanan</button>
+      </div>
+    </form>
+
+    <div id="confirmation" class="confirmation hidden" role="status" aria-live="polite">
+      <h3>Pesanan diterima — terima kasih!</h3>
+      <p id="confirmText"></p>
+      <p>Kami akan menghubungi Anda untuk konfirmasi pengiriman. Simpan nomor pesanan Anda.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Kopi Gayo — First Note &bull; Single origin Aceh, Indonesia &bull; Disangrai dalam batch kecil &bull; Foto hero dari Unsplash.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ROASTS = {
+    light:  { price: 89000, label: "Light Roast", text: "Paling cerah dan floral: melati, jeruk, dan teh hitam. Keasamannya hidup, cocok untuk V60 dan pour over." },
+    medium: { price: 85000, label: "Medium Roast", text: "Seimbang dan manis: cokelat, gula aren, dan keasaman jeruk yang lembut. Pilihan paling aman untuk setiap cara seduh." },
+    dark:   { price: 82000, label: "Dark Roast", text: "Paling penuh dan pekat: cokelat hitam, karamel, dan rempah. Cocok untuk espresso dan susu." }
+  };
+  var GRINDS = {
+    whole:        { label: "Biji Utuh", brew: "Biji utuh — giling sesaat sebelum diseduh, 15 g kopi untuk 250 ml air bersuhu 92\u00B0C." },
+    coarse:       { label: "Kasar — French Press", brew: "Gilingan kasar — seduh French press 4 menit, 18 g kopi untuk 300 ml air bersuhu 93\u00B0C." },
+    "medium-grind": { label: "Sedang — V60 / Drip", brew: "Gilingan sedang — seduh V60 sekitar 2 menit 30 detik, 15 g kopi untuk 250 ml air bersuhu 92\u00B0C." },
+    fine:         { label: "Halus — Espresso", brew: "Gilingan halus — espresso 18 g kopi, hasil 36 g, dalam 25–30 detik." }
+  };
+  var currentRoast = "medium";
+  var currentGrind = "whole";
+
+  function formatIDR(n){
+    return "Rp" + n.toLocaleString("id-ID");
+  }
+  function clampQty(v){
+    if (isNaN(v) || v < 1) return 1;
+    if (v > 10) return 10;
+    return Math.floor(v);
+  }
+  function getQty(){
+    return clampQty(parseInt(document.getElementById("quantity").value, 10));
+  }
+  function updateTotal(){
+    var qty = getQty();
+    document.getElementById("quantity").value = qty;
+    document.getElementById("totalPrice").textContent = formatIDR(ROASTS[currentRoast].price * qty);
+  }
+  function updateRoastDisplay(){
+    var r = ROASTS[currentRoast];
+    document.getElementById("heroPrice").textContent = formatIDR(r.price);
+    document.getElementById("specPrice").textContent = formatIDR(r.price) + " (" + r.label.toLowerCase() + ")";
+    document.getElementById("roastDesc").textContent = r.label + " — " + formatIDR(r.price) + ":";
+    document.getElementById("roastText").textContent = r.text;
+    document.getElementById("roastSelect").value = currentRoast;
+    updateTotal();
+  }
+  function updateGrindDisplay(){
+    document.getElementById("brewText").textContent = GRINDS[currentGrind].brew;
+    document.getElementById("grindSelect").value = currentGrind;
+  }
+  function setPressed(selector, key, value){
+    var buttons = document.querySelectorAll(selector);
+    buttons.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute(key) === value ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll("[data-roast]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentRoast = btn.getAttribute("data-roast");
+      setPressed("[data-roast]", "data-roast", currentRoast);
+      updateRoastDisplay();
+    });
+  });
+  document.querySelectorAll("[data-grind]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentGrind = btn.getAttribute("data-grind");
+      setPressed("[data-grind]", "data-grind", currentGrind);
+      updateGrindDisplay();
+    });
+  });
+  document.getElementById("roastSelect").addEventListener("change", function(e){
+    currentRoast = e.target.value;
+    setPressed("[data-roast]", "data-roast", currentRoast);
+    updateRoastDisplay();
+  });
+  document.getElementById("grindSelect").addEventListener("change", function(e){
+    currentGrind = e.target.value;
+    setPressed("[data-grind]", "data-grind", currentGrind);
+    updateGrindDisplay();
+  });
+  document.getElementById("qtyMinus").addEventListener("click", function(){
+    document.getElementById("quantity").value = clampQty(getQty() - 1);
+    updateTotal();
+  });
+  document.getElementById("qtyPlus").addEventListener("click", function(){
+    document.getElementById("quantity").value = clampQty(getQty() + 1);
+    updateTotal();
+  });
+  document.getElementById("quantity").addEventListener("input", updateTotal);
+  document.getElementById("quantity").addEventListener("change", updateTotal);
+
+  function openForm(){
+    var form = document.getElementById("orderForm");
+    form.classList.remove("hidden");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("buyerName").focus({ preventScroll: true });
+  }
+  document.getElementById("orderBtn").addEventListener("click", openForm);
+  document.getElementById("openFormBtn").addEventListener("click", openForm);
+  document.getElementById("detailsBtn").addEventListener("click", function(){
+    document.getElementById("details").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var heroImg = document.getElementById("heroImage");
+  heroImg.addEventListener("error", function handler(){
+    heroImg.removeEventListener("error", handler);
+    heroImg.src = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80&auto=format&fit=crop";
+  });
+
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nameInput = document.getElementById("buyerName");
+    var name = nameInput.value.trim();
+    if (!name) {
+      nameInput.focus();
+      nameInput.setAttribute("aria-invalid", "true");
+      return;
+    }
+    nameInput.removeAttribute("aria-invalid");
+    var qty = getQty();
+    var orderNo = "KG-" + String(Date.now()).slice(-6);
+    var summary = "Nomor pesanan: " + orderNo + ". " + name + " memesan " + qty + " kemasan " +
+      document.getElementById("productName").value + " (" + ROASTS[currentRoast].label + ", " +
+      GRINDS[currentGrind].label + ") dengan total " + formatIDR(ROASTS[currentRoast].price * qty) + ".";
+    document.getElementById("confirmText").textContent = summary;
+    var conf = document.getElementById("confirmation");
+    conf.classList.remove("hidden");
+    conf.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  updateRoastDisplay();
+  updateGrindDisplay();
+})();
+</script>
+</body>
+</html>
